@@ -5,6 +5,10 @@
 
 const State = { paused: false, mode: 'feed', fade: .76, current: 1, detail: 1, speed: 1,
                 snow: true, kelp: true, rays: true, fps: 60, frame: 0 };
+// prefers-reduced-motion: slow the tank on top of the Time slider (the CSS already stills the page chrome)
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let motion = reduceMQ.matches ? .45 : 1;
+reduceMQ.addEventListener?.('change', () => { motion = reduceMQ.matches ? .45 : 1; });
 const RENDER_MAX = 1680;          // cap internal width; CSS scales the canvas to the window
 let BASE0 = null;                 // painted seabed, RGB per pixel, at full daylight
 let BASE = null;                  // BASE0 lit for the hour — the buffer fades toward this
@@ -239,7 +243,7 @@ new p5(p => {
     State.fps += (1 / Math.max(fdt, 1e-3) - State.fps) * .05;
     State.frame++;
     if (!State.paused) {
-      const dt = fdt * State.speed;
+      const dt = fdt * State.speed * motion;
       Aq.T += dt;
       if (State.frame % 30 === 0) updateLight(false);
       updateCurrent(dt);
