@@ -2,6 +2,10 @@
 
 Generative sea creatures drawn as clouds of light with [p5.js](https://p5js.org): reef squid, four kinds of jellyfish, schooling fish, a manta ray, chambered nautiluses and seahorses, over a seabed with kelp, a wreck and an anchor.
 
+**Live:** https://ameyamprojects.github.io/fathom-aquarium/
+
+![Fathom at night: jellyfish, squid, a school of fish and seahorses drifting over a seabed with kelp and an anchor](img/screenshot.jpg)
+
 Click the water to feed, startle, or release bubbles. Hover a creature to read its name. Open the ship's log (`L`) to change populations, current, trail length and detail.
 
 ## What happens in the tank
